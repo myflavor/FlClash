@@ -250,25 +250,26 @@ class _AddOrEditRuleDialogState extends State<AddOrEditRuleDialog> {
                     Wrap(
                       spacing: 8,
                       children: [
-                        CommonCard(
-                          radius: 8,
-                          isSelected: _src,
-                          child: Padding(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 8,
-                              vertical: 8,
+                        if (_ruleAction.hasSrc)
+                          CommonCard(
+                            radius: 8,
+                            isSelected: _src,
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 8,
+                              ),
+                              child: Text(
+                                appLocalizations.sourceIp,
+                                style: context.textTheme.bodyMedium,
+                              ),
                             ),
-                            child: Text(
-                              appLocalizations.sourceIp,
-                              style: context.textTheme.bodyMedium,
-                            ),
+                            onPressed: () {
+                              setState(() {
+                                _src = !_src;
+                              });
+                            },
                           ),
-                          onPressed: () {
-                            setState(() {
-                              _src = !_src;
-                            });
-                          },
-                        ),
                         CommonCard(
                           radius: 8,
                           isSelected: _noResolve,

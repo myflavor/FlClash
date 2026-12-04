@@ -14,6 +14,7 @@ import (
 	"encoding/json"
 	"errors"
 	"github.com/metacubex/mihomo/component/dialer"
+	"github.com/metacubex/mihomo/component/iface"
 	"github.com/metacubex/mihomo/component/process"
 	"github.com/metacubex/mihomo/constant"
 	"github.com/metacubex/mihomo/dns"
@@ -157,6 +158,7 @@ func handleUpdateDns(value string) {
 		dnsLock.Lock()
 		defer dnsLock.Unlock()
 		log.Infoln("[DNS] updateDns %s", value)
+		iface.FlushCache()
 		dns.UpdateSystemDNS(strings.Split(value, ","))
 		dns.FlushCacheWithDefaultResolver()
 	}()

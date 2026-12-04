@@ -3,6 +3,7 @@
 package main
 
 import (
+	"github.com/metacubex/mihomo/component/iface"
 	"github.com/metacubex/mihomo/constant"
 	"github.com/metacubex/mihomo/dns"
 )
@@ -33,6 +34,7 @@ func handleResetNetwork() {
 	if !isInit {
 		return
 	}
+	iface.FlushCache()
 	closeConnections()
 	resetOutbounds()
 	dnsLock.Lock()

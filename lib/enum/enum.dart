@@ -342,6 +342,7 @@ enum RuleAction {
   IP_CIDR('IP-CIDR'),
   IP_CIDR6('IP-CIDR6'),
   IP_SUFFIX('IP-SUFFIX'),
+  ON_LINK('ON-LINK'),
   IP_ASN('IP-ASN'),
   GEOIP('GEOIP'),
   SRC_GEOIP('SRC-GEOIP'),
@@ -390,6 +391,17 @@ enum RuleAction {
 
 extension RuleActionExt on RuleAction {
   bool get hasParams => [
+    RuleAction.GEOIP,
+    RuleAction.IP_ASN,
+    RuleAction.SRC_IP_ASN,
+    RuleAction.IP_CIDR,
+    RuleAction.IP_CIDR6,
+    RuleAction.IP_SUFFIX,
+    RuleAction.ON_LINK,
+    RuleAction.RULE_SET,
+  ].contains(this);
+
+  bool get hasSrc => [
     RuleAction.GEOIP,
     RuleAction.IP_ASN,
     RuleAction.SRC_IP_ASN,

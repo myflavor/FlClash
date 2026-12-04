@@ -366,7 +366,7 @@ extension ParsedRuleExt on ParsedRule {
       ruleAction == RuleAction.RULE_SET ? ruleProvider : content,
       ruleAction == RuleAction.SUB_RULE ? subRule : ruleTarget,
       if (ruleAction.hasParams) ...[
-        if (src) 'src',
+        if (ruleAction.hasSrc && src) 'src',
         if (noResolve) 'no-resolve',
       ],
     ].join(',');
