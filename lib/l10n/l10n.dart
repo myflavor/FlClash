@@ -3229,6 +3229,21 @@ class AppLocalizations {
     );
   }
 
+  /// `Running`
+  String get running {
+    return Intl.message('Running', name: 'running', desc: '', args: []);
+  }
+
+  /// `Starting...`
+  String get starting {
+    return Intl.message('Starting...', name: 'starting', desc: '', args: []);
+  }
+
+  /// `Stopped`
+  String get stopped {
+    return Intl.message('Stopped', name: 'stopped', desc: '', args: []);
+  }
+
   /// `Are you sure you want to restart the core?`
   String get restartCoreTip {
     return Intl.message(
