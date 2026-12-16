@@ -175,9 +175,9 @@ class _PrimaryColorItemState extends ConsumerState<_PrimaryColorItem> {
     }
     ref.read(themeSettingProvider.notifier).update((state) {
       return state.copyWith(
-        primaryColors: defaultPrimaryColors,
-        primaryColor: defaultPrimaryColor,
-        schemeVariant: DynamicSchemeVariant.content,
+        primaryColors: defaultThemeProps.primaryColors,
+        primaryColor: defaultThemeProps.primaryColor,
+        schemeVariant: defaultThemeProps.schemeVariant,
       );
     });
   }
@@ -266,12 +266,12 @@ class _PrimaryColorItemState extends ConsumerState<_PrimaryColorItem> {
           state.primaryColor,
           state.primaryColors,
           state.schemeVariant,
-          state.primaryColor == defaultPrimaryColor &&
+          state.primaryColor == defaultThemeProps.primaryColor &&
               intListEquality.equals(
                 state.primaryColors,
-                defaultPrimaryColors,
+                defaultThemeProps.primaryColors,
               ) &&
-              state.schemeVariant == DynamicSchemeVariant.content,
+              state.schemeVariant == defaultThemeProps.schemeVariant,
         ),
       ),
     );
