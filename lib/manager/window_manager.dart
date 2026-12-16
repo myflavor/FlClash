@@ -233,7 +233,9 @@ class _WindowHeaderState extends State<WindowHeader> {
 
   @override
   Widget build(BuildContext context) {
+    final headerColor = context.colorScheme.surfaceContainer;
     return Material(
+      color: headerColor,
       child: Stack(
         alignment: AlignmentDirectional.center,
         children: [
@@ -246,7 +248,7 @@ class _WindowHeaderState extends State<WindowHeader> {
                 _updateMaximized();
               },
               child: Container(
-                color: context.colorScheme.secondary.opacity15,
+                color: headerColor,
                 alignment: Alignment.centerLeft,
                 height: kHeaderHeight,
               ),
